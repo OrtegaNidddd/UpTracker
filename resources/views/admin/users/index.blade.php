@@ -608,9 +608,8 @@
                 <div>
                     <x-input-label for="new_role" value="Rol de Acceso" />
                     <select id="new_role" name="role" class="mt-1 block w-full text-sm rounded-lg border-slate-300 shadow-xs focus:border-brand-primary focus:ring-brand-primary">
-                        <option value="user">Usuario Estándar (Gestión de sus propios endpoints)</option>
-                        <option value="admin">Administrador (Gestión avanzada)</option>
-                        <option value="super_admin">Super Administrador (Control total del sistema)</option>
+                        <option value="user">Usuario Estándar (Monitoreo de sus propios endpoints)</option>
+                        <option value="super_admin">Super Administrador (Control maestro del sistema)</option>
                     </select>
                 </div>
 
@@ -668,7 +667,6 @@
                         class="mt-1 block w-full text-sm rounded-lg border-slate-300 shadow-xs focus:border-brand-primary focus:ring-brand-primary"
                     >
                         <option value="user">Usuario Estándar</option>
-                        <option value="admin">Administrador</option>
                         <option value="super_admin">Super Administrador (Root)</option>
                     </select>
                 </div>

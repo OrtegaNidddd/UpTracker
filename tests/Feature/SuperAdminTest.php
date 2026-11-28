@@ -45,17 +45,17 @@ class SuperAdminTest extends TestCase
         $superAdmin = User::factory()->superAdmin()->create();
 
         $response = $this->actingAs($superAdmin)->post(route('admin.users.store'), [
-            'name' => 'Nuevo Administrador',
-            'email' => 'nuevo.admin@uptracker.com',
+            'name' => 'Nuevo Super Administrador',
+            'email' => 'nuevo.superadmin@uptracker.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-            'role' => User::ROLE_ADMIN,
+            'role' => User::ROLE_SUPER_ADMIN,
         ]);
 
         $response->assertRedirect(route('admin.users.index'));
         $this->assertDatabaseHas('users', [
-            'email' => 'nuevo.admin@uptracker.com',
-            'role' => User::ROLE_ADMIN,
+            'email' => 'nuevo.superadmin@uptracker.com',
+            'role' => User::ROLE_SUPER_ADMIN,
         ]);
     }
 

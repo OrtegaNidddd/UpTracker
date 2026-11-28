@@ -16,8 +16,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Cuenta principal de Super Administrador
-        User::firstOrCreate(
+        // Cuenta principal de Super Administrador (garantizada por defecto)
+        User::updateOrCreate(
             ['email' => env('SUPER_ADMIN_EMAIL', 'superadmin@uptracker.com')],
             [
                 'name' => env('SUPER_ADMIN_NAME', 'Super Administrador'),
