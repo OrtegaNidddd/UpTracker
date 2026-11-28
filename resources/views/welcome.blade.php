@@ -139,7 +139,6 @@
                 <span>&copy; {{ date('Y') }} UpTracker. Todos los derechos reservados.</span>
             </div>
             <div class="flex items-center gap-6 text-xs font-medium text-brand-muted">
-                <a href="{{ route('status.page') }}" class="hover:text-brand-dark transition-colors">Estado del Sistema</a>
                 <button type="button" @click="$dispatch('open-policy-modal', { tab: 'privacy' })" class="hover:text-brand-dark transition-colors cursor-pointer">Privacidad & Ley 1581</button>
                 <button type="button" @click="$dispatch('open-policy-modal', { tab: 'cookies' })" class="hover:text-brand-dark transition-colors cursor-pointer">Políticas de Cookies</button>
                 <button type="button" @click="$dispatch('open-policy-modal', { tab: 'terms' })" class="hover:text-brand-dark transition-colors cursor-pointer">Términos & SLA</button>

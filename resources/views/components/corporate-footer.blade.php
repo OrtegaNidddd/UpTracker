@@ -12,7 +12,7 @@
                 </p>
                 <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-700">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <a href="{{ route('status.public') }}" class="hover:underline">Estado Público Global</a>
+                    <span>Monitoreo Activo</span>
                 </div>
             </div>
 
@@ -23,7 +23,6 @@
                     <li><a href="{{ route('dashboard') }}" class="hover:text-brand-primary transition">Panel Principal (Tiempo Real)</a></li>
                     <li><a href="{{ route('services.index') }}" class="hover:text-brand-primary transition">Gestión de Páginas Web</a></li>
                     <li><a href="{{ route('notification-channels.index') }}" class="hover:text-brand-primary transition">Avisos (Email y WhatsApp)</a></li>
-                    <li><a href="{{ route('status.public') }}" class="hover:text-brand-primary transition">Página de Estado Pública</a></li>
                 </ul>
             </div>
 

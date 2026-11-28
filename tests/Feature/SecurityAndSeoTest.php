@@ -23,7 +23,8 @@ class SecurityAndSeoTest extends TestCase
         $response->assertStatus(200);
         $response->assertHeader('Content-Type', 'application/xml');
         $response->assertSee('<urlset', false);
-        $response->assertSee('/status/public', false);
+        $response->assertSee('/login', false);
+        $response->assertDontSee('/status', false);
     }
 
     public function test_api_returns_structured_json_on_404_not_found(): void
