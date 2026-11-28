@@ -1,23 +1,15 @@
 <?php
 
-use App\Http\Controllers\Api\PublicStatusController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationChannelWebController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SuperAdminController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
-
-// Página de Estado Pública (Frontend Web)
-Route::get('/status', function () {
-    return view('status-page');
-})->name('status.page');
-
-// Endpoint público para página de estado de clientes (Backend JSON)
-Route::get('/status/public', PublicStatusController::class)->name('status.public');
 
 // Generador de Sitemap XML para SEO y rastreadores
 Route::get('/sitemap.xml', function () {
@@ -27,8 +19,6 @@ Route::get('/sitemap.xml', function () {
     $xml = '<?xml version="1.0" encoding="UTF-8"?>';
     $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
     $xml .= "<url><loc>{$baseUrl}/</loc><lastmod>{$lastMod}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>";
-    $xml .= "<url><loc>{$baseUrl}/status</loc><lastmod>{$lastMod}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>";
-    $xml .= "<url><loc>{$baseUrl}/status/public</loc><lastmod>{$lastMod}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>";
     $xml .= "<url><loc>{$baseUrl}/login</loc><lastmod>{$lastMod}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>";
     $xml .= "<url><loc>{$baseUrl}/register</loc><lastmod>{$lastMod}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>";
     $xml .= '</urlset>';
@@ -56,6 +46,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/notification-channels/{notificationChannel}', [NotificationChannelWebController::class, 'update'])->name('notification-channels.update');
     Route::delete('/notification-channels/{notificationChannel}', [NotificationChannelWebController::class, 'destroy'])->name('notification-channels.destroy');
     Route::post('/notification-channels/{notificationChannel}/test', [NotificationChannelWebController::class, 'test'])->name('notification-channels.test');
+
+    // Módulo de Control Maestro (Super Administrador)
+    Route::middleware('super_admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', [SuperAdminController::class, 'index'])->name('dashboard');
+        Route::get('/users', [SuperAdminController::class, 'index'])->name('users.index');
+        Route::post('/users', [SuperAdminController::class, 'store'])->name('users.store');
+        Route::patch('/users/{user}/role', [SuperAdminController::class, 'updateRole'])->name('users.role');
+        Route::delete('/users/{user}', [SuperAdminController::class, 'destroy'])->name('users.destroy');
+    });
 });
 
 require __DIR__.'/auth.php';
