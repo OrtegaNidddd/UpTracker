@@ -30,6 +30,7 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+            'role' => ['nullable', 'string', 'in:user,super_admin'],
         ];
     }
 
@@ -47,6 +48,27 @@ class LoginRequest extends FormRequest
 
             throw ValidationException::withMessages([
                 'email' => trans('auth.failed'),
+            ]);
+        }
+
+        $user = Auth::user();
+        $selectedRole = $this->input('role', 'user') ?? 'user';
+
+        if ($selectedRole === 'super_admin' && ! $user->isSuperAdmin()) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'role' => 'Esta cuenta no posee privilegios de Super Administrador. Selecciona "Usuario" para ingresar.',
+            ]);
+        }
+
+        if ($selectedRole === 'user' && $user->isSuperAdmin()) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'role' => 'Esta cuenta cuenta con privilegios de Super Administrador. Selecciona "Super Admin" para ingresar.',
             ]);
         }
 

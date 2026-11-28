@@ -15,6 +15,59 @@
     <form method="POST" action="{{ route('login') }}" class="space-y-4">
         @csrf
 
+        <!-- Selector de Rol de Acceso -->
+        <div x-data="{ selectedRole: '{{ old('role', 'user') }}' }" class="mb-4">
+            <label class="block font-medium text-xs uppercase tracking-wider text-slate-600 mb-2">
+                {{ __('Tipo de Cuenta / Rol de Acceso') }}
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Opción Usuario -->
+                <label 
+                    class="relative flex flex-col items-center justify-center p-3 rounded-xl border-2 cursor-pointer transition-all text-center select-none"
+                    :class="selectedRole === 'user' 
+                        ? 'border-brand-primary bg-brand-primary/5 text-brand-dark shadow-xs ring-2 ring-brand-primary/20' 
+                        : 'border-slate-200 hover:border-slate-300 bg-white text-slate-500'"
+                >
+                    <input 
+                        type="radio" 
+                        name="role" 
+                        value="user" 
+                        x-model="selectedRole" 
+                        class="sr-only"
+                    >
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-1.5 transition-colors"
+                         :class="selectedRole === 'user' ? 'bg-brand-primary text-white' : 'bg-slate-100 text-slate-500'">
+                        <x-reicon name="user" class="w-4 h-4" />
+                    </div>
+                    <span class="text-xs font-bold leading-tight">Usuario</span>
+                    <span class="text-[10px] text-slate-400 mt-0.5">Mis Servicios</span>
+                </label>
+
+                <!-- Opción Super Admin -->
+                <label 
+                    class="relative flex flex-col items-center justify-center p-3 rounded-xl border-2 cursor-pointer transition-all text-center select-none"
+                    :class="selectedRole === 'super_admin' 
+                        ? 'border-amber-500 bg-amber-500/10 text-amber-950 shadow-xs ring-2 ring-amber-500/20' 
+                        : 'border-slate-200 hover:border-slate-300 bg-white text-slate-500'"
+                >
+                    <input 
+                        type="radio" 
+                        name="role" 
+                        value="super_admin" 
+                        x-model="selectedRole" 
+                        class="sr-only"
+                    >
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-1.5 transition-colors"
+                         :class="selectedRole === 'super_admin' ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-500'">
+                        <x-reicon name="shield-check" class="w-4 h-4" />
+                    </div>
+                    <span class="text-xs font-bold leading-tight">Super Admin</span>
+                    <span class="text-[10px] text-slate-400 mt-0.5">Control Maestro</span>
+                </label>
+            </div>
+            <x-input-error :messages="$errors->get('role')" class="mt-1.5" />
+        </div>
+
         <!-- Email Address -->
         <div>
             <label for="email" class="block font-medium text-xs uppercase tracking-wider text-slate-600 mb-1.5">
