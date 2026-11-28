@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Cuenta principal de Super Administrador
+        User::firstOrCreate(
+            ['email' => env('SUPER_ADMIN_EMAIL', 'superadmin@uptracker.com')],
+            [
+                'name' => env('SUPER_ADMIN_NAME', 'Super Administrador'),
+                'password' => Hash::make(env('SUPER_ADMIN_PASSWORD', 'password')),
+                'role' => User::ROLE_SUPER_ADMIN,
+                'email_verified_at' => now(),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Cuenta de pruebas estándar
+        User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'password' => Hash::make('password'),
+                'role' => User::ROLE_USER,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

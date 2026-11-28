@@ -25,11 +25,13 @@
                         <x-reicon name="bell" class="w-4 h-4 text-slate-400" />
                         <span>{{ __('Canales de Alerta') }}</span>
                     </x-nav-link>
-                    <x-nav-link :href="route('status.public')" target="_blank" class="gap-1.5">
-                        <x-reicon name="globe" class="w-4 h-4 text-emerald-500" />
-                        <span>{{ __('Página de Estado') }}</span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 ml-0.5 inline-block"></span>
-                    </x-nav-link>
+                    @if (Auth::user()?->isSuperAdmin())
+                        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.*')" class="gap-1.5">
+                            <x-reicon name="shield-check" class="w-4 h-4 text-amber-500" />
+                            <span>{{ __('Super Admin') }}</span>
+                            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded">Root</span>
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -40,6 +42,9 @@
                         <button class="inline-flex items-center gap-1.5 px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
                             <x-reicon name="user-circle" class="w-4 h-4 text-slate-400" />
                             <div>{{ Auth::user()->name }}</div>
+                            @if (Auth::user()?->isSuperAdmin())
+                                <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded">Super Admin</span>
+                            @endif
 
                             <div class="ms-1">
                                 <x-reicon name="chevron-down" class="h-4 w-4 text-slate-400" />
@@ -48,6 +53,13 @@
                     </x-slot>
 
                     <x-slot name="content">
+                        @if (Auth::user()?->isSuperAdmin())
+                            <x-dropdown-link :href="route('admin.users.index')" class="flex items-center gap-2 text-amber-700 hover:text-amber-900">
+                                <x-reicon name="shield-check" class="w-4 h-4 text-amber-600" />
+                                <span>{{ __('Panel Super Admin') }}</span>
+                            </x-dropdown-link>
+                        @endif
+
                         <x-dropdown-link :href="route('profile.edit')" class="flex items-center gap-2">
                             <x-reicon name="user" class="w-4 h-4 text-slate-400" />
                             <span>{{ __('Perfil') }}</span>
@@ -94,10 +106,12 @@
                 <x-reicon name="bell" class="w-4 h-4 text-slate-500" />
                 <span>{{ __('Canales de Alerta') }}</span>
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('status.public')" target="_blank" class="flex items-center gap-2">
-                <x-reicon name="globe" class="w-4 h-4 text-emerald-500" />
-                <span>{{ __('Página de Estado') }}</span>
-            </x-responsive-nav-link>
+            @if (Auth::user()?->isSuperAdmin())
+                <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.*')" class="flex items-center gap-2 text-amber-700">
+                    <x-reicon name="shield-check" class="w-4 h-4 text-amber-500" />
+                    <span>{{ __('Super Admin') }}</span>
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

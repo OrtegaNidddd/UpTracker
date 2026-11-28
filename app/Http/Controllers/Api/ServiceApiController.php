@@ -163,6 +163,6 @@ class ServiceApiController extends Controller
      */
     protected function authorizeServiceOwner(Request $request, Service $service): void
     {
-        abort_if((int) $service->user_id !== (int) $request->user()->id, 403, 'Acceso denegado a este servicio.');
+        abort_if(! $request->user()->isSuperAdmin() && (int) $service->user_id !== (int) $request->user()->id, 403, 'Acceso denegado a este servicio.');
     }
 }

@@ -37,6 +37,68 @@
     <div class="py-8 bg-slate-50 min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
+            <!-- Barra de Super Administrador (Exclusiva) -->
+            @if (Auth::user()?->isSuperAdmin())
+                <div class="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-white border border-amber-300 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+                            <x-reicon name="shield-check" class="w-5 h-5" />
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-sm text-amber-950">Modo Super Administrador — Vista Ampliada</h3>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300 uppercase">Control Total</span>
+                            </div>
+                            <p class="text-xs text-amber-800/80 mt-0.5">
+                                Puedes auditar los servicios de cualquier usuario registrado o inspeccionar el ecosistema completo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Toggle Ver Todos los Endpoints -->
+                        <a 
+                            href="{{ route('dashboard', ($viewAll ?? false) ? [] : ['view_all' => 1]) }}"
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition border {{ ($viewAll ?? false) ? 'bg-amber-600 text-white border-amber-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50' }}"
+                        >
+                            {{ ($viewAll ?? false) ? '✓ Viendo Todos los Endpoints' : 'Ver Todos los Endpoints Globales' }}
+                        </a>
+
+                        <!-- Selector para filtrar por Usuario -->
+                        @if (isset($registeredUsers) && $registeredUsers->isNotEmpty())
+                            <form method="GET" action="{{ route('dashboard') }}" class="flex items-center gap-1.5">
+                                <select 
+                                    name="filter_user_id" 
+                                    onchange="this.form.submit()" 
+                                    class="text-xs py-1.5 px-3 rounded-lg border-slate-200 bg-white text-slate-700 font-medium focus:ring-amber-500 focus:border-amber-500 shadow-2xs"
+                                >
+                                    <option value="">Filtrar por Usuario Registrado...</option>
+                                    @foreach ($registeredUsers as $regUser)
+                                        <option value="{{ $regUser->id }}" {{ ($selectedUserId ?? null) == $regUser->id ? 'selected' : '' }}>
+                                            {{ $regUser->name }} ({{ $regUser->services_count }} endpoints)
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @if (!empty($selectedUserId) || !empty($viewAll))
+                                    <a href="{{ route('dashboard') }}" class="p-1.5 text-xs text-slate-400 hover:text-slate-600 rounded bg-white border border-slate-200" title="Restablecer filtro">
+                                        <x-reicon name="close-circle" class="w-4 h-4" />
+                                    </a>
+                                @endif
+                            </form>
+                        @endif
+
+                        <!-- Enlace directo al Centro de Mando Maestro -->
+                        <a 
+                            href="{{ route('admin.dashboard') }}" 
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow-xs transition"
+                        >
+                            <span>Centro de Mando</span>
+                            <x-reicon name="chevron-right" class="w-3.5 h-3.5" />
+                        </a>
+                    </div>
+                </div>
+            @endif
+
             <!-- 1. Tarjetas de Resumen General y CPU Independiente del Servidor -->
             @php
                 $totalServices = $services->count();$avgUptime = $totalServices > 0 ? round($services->avg('uptime_24h'), 2) : 100.0;
@@ -250,6 +312,12 @@
                                             {{ $service->name }}
                                         </a>
                                     </h3>
+                                    @if (Auth::user()?->isSuperAdmin() && isset($service->user))
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                                            <x-reicon name="user" class="w-3 h-3 text-amber-600" />
+                                            {{ $service->user->name }}
+                                        </span>
+                                    @endif
 
                                     <!-- Badge reactivo según Alpine status -->
                                     <template x-if="status === 'online'">

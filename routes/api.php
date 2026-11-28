@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\NotificationChannelApiController;
-use App\Http\Controllers\Api\PublicStatusController;
 use App\Http\Controllers\Api\ServiceApiController;
+use App\Http\Controllers\Api\SuperAdminApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,11 +15,6 @@ use Illuminate\Support\Facades\Route;
 | consulta de históricos (latencias e incidentes), página de estado pública
 | y autenticación vía tokens Bearer con limitación de tasa (Rate Limiting).
 */
-
-// Endpoint público de página de estado (Rate limit: 30 req/min)
-Route::get('/status/public', PublicStatusController::class)
-    ->middleware('throttle:api.public')
-    ->name('api.status.public');
 
 // Rutas públicas de autenticación API protegidas contra fuerza bruta (Rate limit: 10 req/min)
 Route::middleware('throttle:api.auth')->group(function () {
@@ -41,4 +36,13 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
 
     // CRUD de Canales de Notificación
     Route::apiResource('notification-channels', NotificationChannelApiController::class)->names('api.notification-channels');
+
+    // Endpoints exclusivos de Super Administrador
+    Route::middleware('super_admin')->prefix('admin')->name('api.admin.')->group(function () {
+        Route::get('/overview', [SuperAdminApiController::class, 'overview'])->name('overview');
+        Route::get('/users', [SuperAdminApiController::class, 'users'])->name('users');
+        Route::post('/users', [SuperAdminApiController::class, 'storeUser'])->name('users.store');
+        Route::patch('/users/{user}/role', [SuperAdminApiController::class, 'updateUserRole'])->name('users.role');
+        Route::delete('/users/{user}', [SuperAdminApiController::class, 'destroyUser'])->name('users.destroy');
+    });
 });

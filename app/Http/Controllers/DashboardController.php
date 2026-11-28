@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\LatencyLog;
+use App\Models\Service;
 use App\Models\User;
 use App\Services\CpuTelemetryService;
 use App\Services\SlaService;
@@ -25,17 +26,40 @@ class DashboardController extends Controller
             'current_users' => User::count(),
         ];
 
-        // 1. Aislamiento multiusuario estricto y precarga de incidentes abiertos
-        $services = $user->services()
-            ->with(['openIncident'])
-            ->latest()
-            ->get();
+        $selectedUserId = ($user->isSuperAdmin() && $request->filled('filter_user_id'))
+            ? (int) $request->input('filter_user_id')
+            : null;
+        $viewAll = $user->isSuperAdmin() && $request->boolean('view_all');
+
+        $registeredUsers = $user->isSuperAdmin()
+            ? User::withCount('services')->orderBy('name')->get()
+            : collect();
+
+        // 1. Aislamiento multiusuario estricto y precarga de incidentes abiertos (con soporte de vista global para Super Admin)
+        if ($user->isSuperAdmin() && $viewAll) {
+            $services = Service::with(['openIncident', 'user'])
+                ->latest()
+                ->get();
+        } elseif ($user->isSuperAdmin() && $selectedUserId) {
+            $services = Service::where('user_id', $selectedUserId)
+                ->with(['openIncident', 'user'])
+                ->latest()
+                ->get();
+        } else {
+            $services = $user->services()
+                ->with(['openIncident'])
+                ->latest()
+                ->get();
+        }
 
         if ($services->isEmpty()) {
             return view('dashboard', [
                 'services' => $services,
                 'cpuStats' => $cpuStats,
                 'scopeInfo' => $scopeInfo,
+                'registeredUsers' => $registeredUsers,
+                'selectedUserId' => $selectedUserId,
+                'viewAll' => $viewAll,
             ]);
         }
 
@@ -115,6 +139,6 @@ class DashboardController extends Controller
             'overall_rate' => $services->count() > 0 ? round(($slaCompliantCount / $services->count()) * 100, 1) : 100.0,
         ];
 
-        return view('dashboard', compact('services', 'slaSummary', 'cpuStats', 'scopeInfo'));
+        return view('dashboard', compact('services', 'slaSummary', 'cpuStats', 'scopeInfo', 'registeredUsers', 'selectedUserId', 'viewAll'));
     }
 }

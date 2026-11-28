@@ -57,7 +57,7 @@ class ServiceController extends Controller
 
     public function show(Service $service)
     {
-        abort_if((int) $service->user_id !== (int) auth()->id(), 403);
+        abort_if(! auth()->user()->isSuperAdmin() && (int) $service->user_id !== (int) auth()->id(), 403);
 
         // Combinamos la carga de relaciones de ambas ramas (logs, incidentes, historial de SLA)
         $service->load([
