@@ -142,8 +142,8 @@
                 <button 
                     type="button"
                     x-on:click="activeTab = 'users'"
-                    :class="activeTab === 'users' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'"
-                    class="px-4 py-2 rounded-xl transition flex items-center gap-2"
+                    :style="activeTab === 'users' ? 'background-color: #d97706 !important; color: #ffffff !important; border-color: #b45309 !important; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3) !important;' : 'background-color: #ffffff; color: #475569; border-color: #e2e8f0;'"
+                    class="px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-2 border font-bold cursor-pointer hover:bg-slate-50"
                 >
                     <x-reicon name="user" class="w-4 h-4" />
                     <span>Usuarios Registrados ({{ $users->count() }})</span>
@@ -152,8 +152,8 @@
                 <button 
                     type="button"
                     x-on:click="activeTab = 'endpoints'"
-                    :class="activeTab === 'endpoints' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'"
-                    class="px-4 py-2 rounded-xl transition flex items-center gap-2"
+                    :style="activeTab === 'endpoints' ? 'background-color: #d97706 !important; color: #ffffff !important; border-color: #b45309 !important; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3) !important;' : 'background-color: #ffffff; color: #475569; border-color: #e2e8f0;'"
+                    class="px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-2 border font-bold cursor-pointer hover:bg-slate-50"
                 >
                     <x-reicon name="server" class="w-4 h-4" />
                     <span>Inventario Global de Endpoints ({{ $allServices->count() }})</span>
@@ -162,8 +162,8 @@
                 <button 
                     type="button"
                     x-on:click="activeTab = 'incidents'"
-                    :class="activeTab === 'incidents' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'"
-                    class="px-4 py-2 rounded-xl transition flex items-center gap-2"
+                    :style="activeTab === 'incidents' ? 'background-color: #d97706 !important; color: #ffffff !important; border-color: #b45309 !important; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3) !important;' : 'background-color: #ffffff; color: #475569; border-color: #e2e8f0;'"
+                    class="px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-2 border font-bold cursor-pointer hover:bg-slate-50"
                 >
                     <x-reicon name="bell" class="w-4 h-4" />
                     <span>Muro de Incidentes Globales ({{ $recentIncidents->count() }})</span>
@@ -172,8 +172,8 @@
                 <button 
                     type="button"
                     x-on:click="activeTab = 'capacity'"
-                    :class="activeTab === 'capacity' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'"
-                    class="px-4 py-2 rounded-xl transition flex items-center gap-2"
+                    :style="activeTab === 'capacity' ? 'background-color: #d97706 !important; color: #ffffff !important; border-color: #b45309 !important; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3) !important;' : 'background-color: #ffffff; color: #475569; border-color: #e2e8f0;'"
+                    class="px-4 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-2 border font-bold cursor-pointer hover:bg-slate-50"
                 >
                     <x-reicon name="activity" class="w-4 h-4" />
                     <span>Cuotas y Capacidad del Sistema</span>
@@ -191,8 +191,9 @@
                             </h3>
                             <p class="text-xs text-brand-muted mt-0.5">Control de cuentas, cuotas de supervisión y gestión de roles RBAC.</p>
                         </div>
-                        <span class="text-xs font-semibold px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg">
-                            {{ $metrics['total_users'] }} de {{ $metrics['max_users'] }} personas permitidas
+                        <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            {{ $metrics['total_users'] }} usuarios registrados activos
                         </span>
                     </div>
 
