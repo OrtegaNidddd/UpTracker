@@ -21,14 +21,13 @@ class SuperAdminApiController extends Controller
     public function overview(CpuTelemetryService $cpuTelemetryService): JsonResponse
     {
         $users = User::all();
-        $maxUsers = (int) config('services.uptracker.max_users', 5);
         $maxServicesPerUser = (int) config('services.uptracker.max_services_per_user', 30);
 
         return response()->json([
             'system' => [
                 'total_users' => $users->count(),
-                'max_users' => $maxUsers,
-                'available_user_slots' => max(0, $maxUsers - $users->count()),
+                'max_users' => null,
+                'available_user_slots' => 'unlimited',
                 'super_admins_count' => $users->where('role', User::ROLE_SUPER_ADMIN)->count(),
                 'admins_count' => $users->where('role', User::ROLE_ADMIN)->count(),
                 'standard_users_count' => $users->where('role', User::ROLE_USER)->count(),
@@ -68,21 +67,10 @@ class SuperAdminApiController extends Controller
     }
 
     /**
-     * Registra un nuevo usuario con rol específico.
+     * Registra un nuevo usuario con rol específico (sin límite de usuarios).
      */
     public function storeUser(Request $request): JsonResponse
     {
-        $maxUsers = (int) config('services.uptracker.max_users', 5);
-
-        if (User::count() >= $maxUsers) {
-            return response()->json([
-                'message' => "Se alcanzó la capacidad máxima permitida de {$maxUsers} personas en el sistema.",
-                'errors' => [
-                    'email' => ["El sistema no permite más de {$maxUsers} personas."],
-                ],
-            ], 422);
-        }
-
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],

@@ -43,13 +43,11 @@ class SuperAdminController extends Controller
             ->limit(20)
             ->get();
 
-        $maxUsers = (int) config('services.uptracker.max_users', 5);
         $maxServicesPerUser = (int) config('services.uptracker.max_services_per_user', 30);
 
         $metrics = [
             'total_users' => $users->count(),
-            'max_users' => $maxUsers,
-            'available_user_slots' => max(0, $maxUsers - $users->count()),
+            'max_users' => null,
             'super_admins_count' => $users->where('role', User::ROLE_SUPER_ADMIN)->count(),
             'admins_count' => $users->where('role', User::ROLE_ADMIN)->count(),
             'standard_users_count' => $users->where('role', User::ROLE_USER)->count(),
@@ -58,7 +56,7 @@ class SuperAdminController extends Controller
             'offline_services' => $allServices->where('status', 'offline')->count(),
             'active_incidents' => Incident::whereNull('resolved_at')->count(),
             'max_services_per_user' => $maxServicesPerUser,
-            'system_capacity_percent' => $maxUsers > 0 ? round(($users->count() / $maxUsers) * 100, 1) : 0,
+            'system_capacity_percent' => null,
         ];
 
         $cpuStats = $cpuTelemetryService->getIndependentCpuStats();
@@ -67,18 +65,10 @@ class SuperAdminController extends Controller
     }
 
     /**
-     * Registra un nuevo usuario con el rol especificado desde el panel maestro.
+     * Registra un nuevo usuario con el rol especificado desde el panel maestro (sin límite de usuarios).
      */
     public function store(Request $request): RedirectResponse
     {
-        $maxUsers = (int) config('services.uptracker.max_users', 5);
-
-        if (User::count() >= $maxUsers) {
-            return back()->withErrors([
-                'email' => "Se alcanzó la capacidad máxima permitida de {$maxUsers} personas en el sistema.",
-            ])->withInput();
-        }
-
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],

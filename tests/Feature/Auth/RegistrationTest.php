@@ -30,7 +30,7 @@ class RegistrationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
-    public function test_registration_is_rejected_when_maximum_five_users_reached(): void
+    public function test_new_users_can_register_beyond_five_users_without_limit(): void
     {
         User::factory()->count(5)->create();
 
@@ -41,7 +41,8 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password',
         ]);
 
-        $this->assertGuest();
-        $response->assertSessionHasErrors(['email']);
+        $this->assertAuthenticated();
+        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertDatabaseHas('users', ['email' => 'sexto@example.com']);
     }
 }

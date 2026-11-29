@@ -22,11 +22,13 @@
                 </a>
 
                 <button 
+                    type="button"
                     x-data=""
                     x-on:click.prevent="$dispatch('open-modal', 'new-user-modal')"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow-md shadow-amber-600/20 transition transform active:scale-95">
-                    <x-reicon name="add-circle" class="w-4 h-4" />
-                    Registrar Usuario
+                    style="background-color: #d97706 !important; color: #ffffff !important;"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-md shadow-amber-600/20 transition transform active:scale-95">
+                    <x-reicon name="add-circle" class="w-4 h-4 text-white" style="color: #ffffff !important;" />
+                    <span style="color: #ffffff !important; font-weight: 700;">Registrar Usuario</span>
                 </button>
             </div>
         </div>
@@ -94,11 +96,10 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Usuarios Registrados</span>
                     <p class="text-3xl font-black text-brand-dark mt-2">
                         {{ $metrics['total_users'] }}
-                        <span class="text-sm font-semibold text-slate-400">/ {{ $metrics['max_users'] }} máx</span>
                     </p>
-                    <div class="mt-2 flex items-center gap-2 text-[11px] text-slate-500">
-                        <span class="inline-block w-2 h-2 rounded-full {{ $metrics['total_users'] >= $metrics['max_users'] ? 'bg-amber-500' : 'bg-emerald-500' }}"></span>
-                        <span>{{ $metrics['available_user_slots'] }} cupo(s) disponible(s)</span>
+                    <div class="mt-2 flex items-center gap-2 text-[11px] text-emerald-600 font-semibold">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Sin límite de usuarios</span>
                     </div>
                 </div>
 
@@ -531,22 +532,20 @@
                     <!-- Regla de Capacidad de Administradores -->
                     <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-200/80 space-y-4">
                         <h4 class="font-bold text-base text-brand-dark flex items-center gap-2">
-                            <x-reicon name="user" class="w-5 h-5 text-amber-600" />
-                            Límite Operativo de Personas Administradoras
+                            <x-reicon name="user" class="w-5 h-5 text-emerald-600" />
+                            Capacidad y Cuentas de Usuario
                         </h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            El diseño del sistema UpTracker establece una cuota fija de <strong>máximo {{ $metrics['max_users'] }} personas administradoras</strong> para preservar la ligereza del servidor y cumplir la especificación de diseño para páginas web de bajo tráfico.
+                            El sistema UpTracker está configurado para admitir <strong>usuarios ilimitados</strong>, permitiendo escalar el equipo de administración y monitoreo sin restricciones artificiales de cupo.
                         </p>
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between text-xs font-bold">
-                                <span>Ocupación de Cuentas</span>
-                                <span>{{ $metrics['total_users'] }} / {{ $metrics['max_users'] }} ({{ $metrics['system_capacity_percent'] }}%)</span>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-emerald-700 font-medium">Usuarios Activos en Plataforma</span>
+                                <p class="text-2xl font-black text-emerald-900">{{ $metrics['total_users'] }}</p>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
-                                <div 
-                                    class="h-3 rounded-full {{ $metrics['total_users'] >= $metrics['max_users'] ? 'bg-amber-500' : 'bg-emerald-500' }}"
-                                    style="width: {{ min(100, $metrics['system_capacity_percent']) }}%"
-                                ></div>
+                            <div class="text-right">
+                                <span class="text-xs text-emerald-700 font-medium">Límite del Sistema</span>
+                                <p class="text-lg font-bold text-emerald-800">Ilimitado</p>
                             </div>
                         </div>
                     </div>
